@@ -42,10 +42,8 @@ def create_app(config_class=Config):
         return jsonify({"error": "Internal server error."}), 500
 
     return app
-
-
+app = create_app()
 if __name__ == "__main__":
-    application = create_app()
     with application.app_context():
         try:
             db.create_all()
