@@ -54,6 +54,11 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {
         "pool_pre_ping": True,
+        connect_args": {
+        "ssl": {
+            "ca": os.path.join(BASE_DIR, "ca.pem")
+        }
+    }
     }
     CORS_ORIGINS = [
         origin.strip()
