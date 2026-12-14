@@ -1,0 +1,11 @@
+{
+  "remoteName": "origin",
+  "projects": [
+    {
+      "id": "prj_BOz7fdc4HqfWMTbObXaqEUA0mbwm",
+      "name": "noraxop-hr-portal",
+      "directory": "frontend",
+      "orgId": "team_M0oySwItrkTmRkQf3ozqV09l"
+    }
+  ]
+}
