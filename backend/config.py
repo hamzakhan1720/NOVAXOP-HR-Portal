@@ -10,7 +10,6 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 def build_database_uri() -> str:
     explicit_url = os.getenv("DATABASE_URL")
-
     if explicit_url:
         return explicit_url
 
@@ -38,7 +37,6 @@ def build_database_uri() -> str:
             )
             conn.close()
             return mysql_uri
-
         except Exception:
             sqlite_path = os.path.join(BASE_DIR, "novaxop_preview.db")
             return f"sqlite:///{sqlite_path}"
@@ -47,32 +45,20 @@ def build_database_uri() -> str:
 
 
 class Config:
-    SECRET_KEY = os.getenv("SECRET_KEY")
-    JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
-
+    SECRET_KEY = os.getenv("SECRET_KEY", "novaxop-dev-secret-key-2026")
+    JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "novaxop-jwt-secret-key-2026")
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(
         hours=int(os.getenv("JWT_ACCESS_TOKEN_EXPIRES_HOURS", "12"))
     )
-
     SQLALCHEMY_DATABASE_URI = build_database_uri()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-
     SQLALCHEMY_ENGINE_OPTIONS = {
         "pool_pre_ping": True,
     }
-
-    if os.getenv("DB_SSL", "false").lower() == "true":
-        SQLALCHEMY_ENGINE_OPTIONS["connect_args"] = {
-            "ssl": {
-                "ca": os.path.join(BASE_DIR, "ca.pem")
-            }
-        }
-
     CORS_ORIGINS = [
         origin.strip()
         for origin in os.getenv(
-            "CORS_ORIGINS",
-            "http://localhost:5173,http://127.0.0.1:5173"
+            "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
         ).split(",")
         if origin.strip()
     ]
@@ -80,8 +66,5 @@ class Config:
 
 class TestConfig(Config):
     TESTING = True
-    SQLALCHEMY_DATABASE_URI = os.getenv(
-        "TEST_DATABASE_URL",
-        "sqlite:///:memory:"
-    )
+    SQLALCHEMY_DATABASE_URI = os.getenv("TEST_DATABASE_URL", "sqlite:///:memory:")
     SQLALCHEMY_ENGINE_OPTIONS = {}

@@ -14,5 +14,3 @@ frontend/.env
 # OS / Editor
 .DS_Store
 Thumbs.db
-
-.vercel
